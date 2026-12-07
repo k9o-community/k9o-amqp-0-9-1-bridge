@@ -18,7 +18,7 @@ For integrators and operators. Each task starts from a project and ends in a res
 
 - A project (`<project-slug>`) and an operator who can install an extension and create a stream binding.
 - The stream `<stream-slug>` that the bridge will use.
-- An account on an AMQP 0-9-1 broker such as RabbitMQ that can write to a customer exchange and routing key.
+- An account on an AMQP 0-9-1 broker such as RabbitMQ that can write to a tenant exchange and routing key.
 
 **Steps**
 
@@ -28,7 +28,7 @@ For integrators and operators. Each task starts from a project and ends in a res
 
 **Check**
 
-- An event written to `<stream-slug>` appears in a customer exchange and routing key.
+- An event written to `<stream-slug>` appears in a tenant exchange and routing key.
 
 **When it goes wrong**
 
@@ -43,7 +43,7 @@ For integrators and operators. Each task starts from a project and ends in a res
 **Goal:** Know what arrives, where it is stored and what leaves.
 
 - **Arrives:** events of the bound stream, read by the bridge runtime under the `read_stream` grant. The extension has no `write_stream` grant, so nothing flows from an AMQP 0-9-1 broker such as RabbitMQ into Pulse Stream.
-- **Leaves:** each event is delivered to a customer exchange and routing key as JSON. Delivery is governed by the operator binding and the egress allowlist.
+- **Leaves:** each event is delivered to a tenant exchange and routing key as JSON. Delivery is governed by the operator binding and the egress allowlist.
 - **Stored by the extension:** nothing. It creates no table and holds no credential.
 
 **Check:** the Check step of task 1 shows each direction the bridge declares.
@@ -76,7 +76,7 @@ The direction is part of the manifest: `sink`. The grants match it exactly. Chan
 
 The extension holds no credential, so the extension and the binding stay as they are.
 
-**Check:** a new event reaches a customer exchange and routing key.
+**Check:** a new event reaches a tenant exchange and routing key.
 
 **When it goes wrong:** authentication fails when the new credentials belong to another account or lack the access described in [Requirements](README.md#3-requirements).
 

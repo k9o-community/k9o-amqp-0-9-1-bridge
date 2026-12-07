@@ -1,6 +1,6 @@
 # AMQP 0-9-1 Event Bridge
 
-AMQP 0-9-1 Event Bridge (slug `amqp-0-9-1-bridge`) is an extension that declares the `amqp091` Event Bridge surface and the `databridge` stream grants that connect a Pulse Stream stream to an AMQP 0-9-1 broker such as RabbitMQ. Events of the bound Pulse Stream stream are delivered to a customer exchange and routing key. The platform's bridge runtime hosts the transport; the extension carries no code of its own. Delivery is governed by the operator binding and the egress allowlist.
+AMQP 0-9-1 Event Bridge (slug `amqp-0-9-1-bridge`) is an extension that declares the `amqp091` Event Bridge surface and the `databridge` stream grants that connect a Pulse Stream stream to an AMQP 0-9-1 broker such as RabbitMQ. Events of the bound Pulse Stream stream are delivered to a tenant exchange and routing key. The platform's bridge runtime hosts the transport; the extension carries no code of its own. Delivery is governed by the operator binding and the egress allowlist.
 
 ## Contents
 
@@ -70,7 +70,7 @@ The [usage guide](usage-guide.md) walks through the tasks. The `<org-slug>`, `<p
 | Platform | A project with the Event Bridge runtime. |
 | Operator binding | A stream binding that names this extension and its manifest version and is confined to the stream the bridge may use. |
 | Credentials | The credentials for an AMQP 0-9-1 broker such as RabbitMQ, entered by an operator in the platform's credential custody. The extension never receives them. |
-| External account | An account on an AMQP 0-9-1 broker such as RabbitMQ that can write to a customer exchange and routing key. |
+| External account | An account on an AMQP 0-9-1 broker such as RabbitMQ that can write to a tenant exchange and routing key. |
 | Network | The host of the external system is on the egress allowlist of the deployment. |
 
 ## 4. Install and configure
@@ -100,7 +100,7 @@ The grants below are fixed by the manifest. The qualifier `*` means the stream i
 
 The extension stores nothing and creates no table. It holds no credential.
 
-What leaves the platform is decided by the bridge runtime and the operator binding, not by this extension: events of the bound stream go to a customer exchange and routing key on an AMQP 0-9-1 broker such as RabbitMQ, as JSON. The extension names no host: the endpoint comes from the binding, and the egress allowlist decides whether the runtime may reach it.
+What leaves the platform is decided by the bridge runtime and the operator binding, not by this extension: events of the bound stream go to a tenant exchange and routing key on an AMQP 0-9-1 broker such as RabbitMQ, as JSON. The extension names no host: the endpoint comes from the binding, and the egress allowlist decides whether the runtime may reach it.
 
 ## 7. Limits
 
